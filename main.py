@@ -31,8 +31,9 @@ def main() -> None:
     # Re-validate right before writing so /output/entry.txt can never
     # contain more than one line or exceed 120 characters.
     line = validate(LINE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as fh:
+    output_path = os.path.join("/output", "entry.txt")
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with open(output_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(line + "\n")
 
 
